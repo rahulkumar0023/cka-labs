@@ -1,0 +1,35 @@
+# Broken-on-purpose MariaDB Deployment manifest (for the exercise)
+# You are supposed to EDIT this file during the task to use the PVC you create.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mariadb
+  namespace: mariadb
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mariadb
+  template:
+    metadata:
+      labels:
+        app: mariadb
+    spec:
+      containers:
+      - name: mariadb
+        image: mariadb:11.4
+        env:
+        - name: MARIADB_ROOT_PASSWORD
+          value: "rootpass"
+        ports:
+        - containerPort: 3306
+          name: mysql
+        volumeMounts:
+        - name: data
+          mountPath: /var/lib/mysql
+      volumes:
+      - name: data
+        # INTENTIONALLY WRONG:
+        # You will create a PVC called "mariadb" and must update this claimName to match it.
+        persistentVolumeClaim:
+          claimName: mariadb-pvc

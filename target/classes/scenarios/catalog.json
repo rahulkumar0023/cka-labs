@@ -1,0 +1,18 @@
+[
+  {
+    "id": "mariadb-recovery-q1",
+    "title": "Recover the MariaDB deployment with retained storage",
+    "category": "Storage",
+    "difficulty": "Hard",
+    "estimatedTimeMinutes": 18,
+    "description": "A MariaDB deployment was deleted from the mariadb namespace. Recreate it without losing data by creating the correct PVC and updating the provided deployment manifest.",
+    "objectives": [
+      "SSH into the shared lab VM",
+      "Create a PVC named mariadb in namespace mariadb with ReadWriteOnce and 250Mi",
+      "Edit ~/mariadb-deploy.yaml to use the mariadb PVC",
+      "Apply the deployment and verify it becomes stable"
+    ],
+    "automated": true,
+    "script": "01-mariadb-recovery-q1.sh"
+  }
+]

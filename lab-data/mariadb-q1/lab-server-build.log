@@ -1,0 +1,48 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.47kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/debian:12-slim
+#2 DONE 0.6s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/8] FROM docker.io/library/debian:12-slim@sha256:74d56e3931e0d5a1dd51f8c8a2466d21de84a271cd3b5a733b803aa91abf4421
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 710B done
+#5 DONE 0.0s
+
+#6 [4/8] RUN arch="arm64"     && case "${arch}" in       amd64|arm64) true ;;       *) echo "Unsupported architecture: ${arch}" && exit 1 ;;     esac     && curl -fsSL -o /usr/local/bin/kubectl "https://dl.k8s.io/release/v1.34.1/bin/linux/${arch}/kubectl"     && chmod +x /usr/local/bin/kubectl
+#6 CACHED
+
+#7 [3/8] RUN useradd -m -s /bin/bash candidate     && echo "candidate:cka" | chpasswd     && mkdir -p /home/candidate/.kube /home/candidate/lab /home/candidate/.ssh /var/run/sshd /etc/ssh/sshd_config.d     && printf 'PasswordAuthentication yes\nPermitRootLogin no\nUsePAM no\nAllowUsers candidate\n' > /etc/ssh/sshd_config.d/lab.conf     && chown -R candidate:candidate /home/candidate
+#7 CACHED
+
+#8 [2/8] RUN apt-get update && apt-get install -y --no-install-recommends     bash-completion     ca-certificates     curl     less     nano     openssh-server     vim     wget     && rm -rf /var/lib/apt/lists/*
+#8 CACHED
+
+#9 [5/8] RUN printf '\nexport KUBECONFIG=/home/candidate/.kube/config\nalias k=kubectl\ncd /home/candidate/lab\n' >> /home/candidate/.bashrc     && chown candidate:candidate /home/candidate/.bashrc
+#9 CACHED
+
+#10 [6/8] COPY docker/lab-server/start-ssh.sh /usr/local/bin/start-ssh.sh
+#10 DONE 0.0s
+
+#11 [7/8] RUN chmod +x /usr/local/bin/start-ssh.sh
+#11 DONE 0.1s
+
+#12 [8/8] WORKDIR /home/candidate
+#12 DONE 0.0s
+
+#13 exporting to image
+#13 exporting layers 0.0s done
+#13 writing image sha256:890c59b1acf25814023bf1af47c6319388307c8e7e491e0348945848db18921f done
+#13 naming to docker.io/cka-practice-hub/lab-server:ssh-v2 done
+#13 DONE 0.0s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/wsoeo7jod12q35fkvmjp0svb3
