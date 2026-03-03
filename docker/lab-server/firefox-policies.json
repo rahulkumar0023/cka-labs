@@ -1,0 +1,19 @@
+{
+  "policies": {
+    "Homepage": {
+      "URL": "https://kubernetes.io/docs/",
+      "StartPage": "homepage"
+    },
+    "WebsiteFilter": {
+      "Block": [
+        "*"
+      ],
+      "Exceptions": [
+        "*://kubernetes.io/*",
+        "*://*.kubernetes.io/*"
+      ]
+    },
+    "BlockAboutConfig": true,
+    "DisablePrivateBrowsing": true
+  }
+}

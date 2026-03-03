@@ -1,0 +1,11 @@
+.DS_Store
+.idea/
+*.iml
+
+target/
+lab-data/
+
+ui/node_modules/
+ui/dist/
+
+*.log
